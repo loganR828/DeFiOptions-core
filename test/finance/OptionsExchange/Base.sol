@@ -46,9 +46,9 @@ contract Base {
         time = TimeProviderMock(deployer.getContractAddress("TimeProvider"));
         feed = EthFeedMock(deployer.getContractAddress("UnderlyingFeed"));
         settings = ProtocolSettings(deployer.getContractAddress("ProtocolSettings"));
-        creditProvider = CreditProvider(deployer.getPayableContractAddress("CreditProvider"));
-        creditToken = CreditToken(deployer.getPayableContractAddress("CreditToken"));
-        exchange = OptionsExchange(deployer.getPayableContractAddress("OptionsExchange"));
+        creditProvider = CreditProvider(deployer.getContractAddress("CreditProvider"));
+        creditToken = CreditToken(deployer.getContractAddress("CreditToken"));
+        exchange = OptionsExchange(deployer.getContractAddress("OptionsExchange"));
         deployer.deploy();
 
         bob = new OptionsTrader(address(exchange), address(time));
